@@ -1,4 +1,4 @@
-name: Deploy original Hadeer portfolio to GitHub Pages
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
@@ -23,16 +23,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare original website files
+      - name: Prepare portfolio files
         run: |
           mkdir -p _site
-          unzip -q source/hadeer-original.zip -d _site
+          cp index.html style.css script.js _site/
           test -f _site/index.html
           test -f _site/style.css
           test -f _site/script.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload original site
+      - name: Upload portfolio
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
